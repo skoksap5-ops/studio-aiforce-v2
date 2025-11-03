@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio App Builder - Template Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+            padding: 30px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Template Grid */
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .template-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .template-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .template-preview {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .template-preview::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(0,0,0,0.1), rgba(255,255,255,0.1));
+        }
+
+        .template-info {
+            padding: 25px;
+        }
+
+        .template-info h3 {
+            color: #2d3748;
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .template-info p {
+            color: #718096;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .template-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background: #edf2f7;
+            color: #4a5568;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Preview Section */
+        .preview-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            display: none;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .preview-header h2 {
+            color: #2d3748;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .use-template-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .use-template-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .preview-content {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 35px;
+            border: 2px dashed #e2e8f0;
+            line-height: 1.7;
+        }
+
+        .preview-content h3 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .preview-content p {
+            margin-bottom: 12px;
+            color: #4a5568;
+        }
+
+        .features-list {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 25px;
+            border-left: 4px solid #667eea;
+        }
+
+        .features-list strong {
+            display: block;
+            margin-bottom: 15px;
+            color: #2d3748;
+            font-size: 1.1rem;
+        }
+
+        .features-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features-list li {
+            padding: 8px 0;
+            color: #4a5568;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .features-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #48bb78;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .template-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .preview-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .preview-section {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Studio App Builder</h1>
+            <p>Choose from professional templates and start building your next amazing application</p>
+        </div>
+
+        <div class="template-grid" id="templateGrid">
+            <!-- Templates will be loaded by JavaScript -->
+        </div>
+
+        <div class="preview-section" id="previewSection">
+            <div class="preview-header">
+                <h2 id="previewTitle">Template Preview</h2>
+                <button class="use-template-btn" onclick="useTemplate()">Use This Template</button>
+            </div>
+            <div class="preview-content" id="previewContent">
+                <!-- Preview content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Template data
+        const templates = [
+            {
+                id: 1,
+                name: "E-commerce Platform",
+                description: "Complete online store with shopping cart, products, and secure checkout process.",
+                category: "E-commerce",
+                tags: ["React", "Node.js", "MongoDB", "Stripe", "Payment"],
+                preview: "🛒 E-commerce",
+                color: "linear-gradient(45deg, #ff6b6b 0%, #ee5a24 100%)"
+            },
+            {
+                id: 2,
+                name: "Social Media Dashboard",
+                description: "Comprehensive dashboard for managing social media accounts and analytics.",
+                category: "Social Media",
+                tags: ["Vue.js", "Firebase", "Chart.js", "API", "Analytics"],
+                preview: "📊 Dashboard",
+                color: "linear-gradient(45deg, #4ecdc4 0%, #44a08d 100%)"
+            },
+            {
+                id: 3,
+                name: "Task Management App",
+                description: "Project and task management application with team collaboration features.",
+                category: "Productivity",
+                tags: ["React", "Redux", "PostgreSQL", "WebSockets", "Real-time"],
+                preview: "✅ Task Manager",
+                color: "linear-gradient(45deg, #a8e6cf 0%, #56ab2f 100%)"
+            },
+            {
+                id: 4,
+                name: "Booking System",
+                description: "Complete booking and appointment system with calendar integration.",
+                category: "Booking",
+                tags: ["Angular", "Express", "MySQL", "Calendar", "Notifications"],
+                preview: "📅 Booking",
+                color: "linear-gradient(45deg, #ffd93d 0%, #ff9a3d 100%)"
+            },
+            {
+                id: 5,
+                name: "Learning Platform",
+                description: "Online course platform with video lessons, quizzes, and progress tracking.",
+                category: "Education",
+                tags: ["Next.js", "MongoDB", "Video.js", "Payment", "Progress"],
+                preview: "🎓 Learning",
+                color: "linear-gradient(45deg, #6a11cb 0%, #2575fc 100%)"
+            },
+            {
+                id: 6,
+                name: "Analytics Dashboard",
+                description: "Advanced data visualization dashboard with reports and insights.",
+                category: "Analytics",
+                tags: ["React", "D3.js", "Python", "DataViz", "Charts"],
+                preview: "📈 Analytics",
+                color: "linear-gradient(45deg, #ff9a9e 0%, #fecfef 100%)"
+            }
+        ];
+
+        // Load templates into the grid
+        function loadTemplates() {
+            const templateGrid = document.getElementById('templateGrid');
+            
+            templates.forEach(template => {
+                const templateCard = document.createElement('div');
+                templateCard.className = 'template-card';
+                templateCard.innerHTML = `
+                    <div class="template-preview" style="background: ${template.color}">
+                        ${template.preview}
+                    </div>
+                    <div class="template-info">
+                        <h3>${template.name}</h3>
+                        <p>${template.description}</p>
+                        <div class="template-tags">
+                            ${template.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+                
+                templateCard.addEventListener('click', () => showPreview(template));
+                templateGrid.appendChild(templateCard);
+            });
+        }
+
+        // Show template preview
+        function showPreview(template) {
+            document.getElementById('previewTitle').textContent = template.name;
+            document.getElementById('previewContent').innerHTML = `
+                <h3>${template.name}</h3>
+                <p><strong>Category:</strong> ${template.category}</p>
+                <p><strong>Description:</strong> ${template.description}</p>
+                <p><strong>Technologies:</strong> ${template.tags.join(', ')}</p>
+                
+                <div class="features-list">
+                    <strong>What You Get:</strong>
+                    <ul>
+                        <li>Complete source code</li>
+                        <li>Comprehensive documentation</li>
+                        <li>Docker configuration</li>
+                        <li>API specifications</li>
+                        <li>Database schemas</li>
+                        <li>Deployment guides</li>
+                    </ul>
+                </div>
+            `;
+            
+            document.getElementById('previewSection').style.display = 'block';
+            document.getElementById('previewSection').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        // Use template function
+        function useTemplate() {
+            const templateName = document.getElementById('previewTitle').textContent;
+            
+            document.getElementById('previewContent').innerHTML = `
+                <div style="text-align: center; padding: 40px;">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">🚀</div>
+                    <h3 style="color: #2d3748; margin-bottom: 15px;">Setting Up Your Template</h3>
+                    <p style="color: #4a5568; margin-bottom: 25px;">We're preparing <strong>${templateName}</strong> for you...</p>
+                    
+                    <div style="background: #e6fffa; color: #234e52; padding: 20px; border-radius: 10px; border-left: 4px solid #38b2ac;">
+                        <strong>Setup Progress:</strong>
+                        <div style="margin-top: 15px;">
+                            <div style="background: #c6f6d5; height: 8px; border-radius: 4px; overflow: hidden;">
+                                <div style="background: #38a169; height: 100%; width: 70%; border-radius: 4px;"></div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.9rem;">
+                                <span>Installing dependencies...</span>
+                                <span>70%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p style="margin-top: 25px; color: #718096; font-size: 0.9rem;">
+                        Your template will be ready in approximately 2-3 minutes
+                    </p>
+                </div>
+            `;
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', loadTemplates);
+    </script>
+</body>
+</html>
+<!-- Backup Section -->
+<div style="background: #1a202c; border-radius: 15px; padding: 30px; margin-top: 50px; text-align: center; color: white;">
+    <h3>💾 Project Version Control</h3>
+    <p>Save your progress and create restore points</p>
+    
+    <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin: 20px 0;">
+        <button onclick="createBackup()" style="background: #2d3748; color: white; border: 1px solid #4a5568; padding: 12px 25px; border-radius: 10px; cursor: pointer; font-size: 1rem;">
+            💾 Create Backup
+        </button>
+        <button onclick="showVersions()" style="background: #2d3748; color: white; border: 1px solid #4a5568; padding: 12px 25px; border-radius: 10px; cursor: pointer; font-size: 1rem;">
+            📋 View Versions
+        </button>
+        <button onclick="exportCode()" style="background: #2d3748; color: white; border: 1px solid #4a5568; padding: 12px 25px; border-radius: 10px; cursor: pointer; font-size: 1rem;">
+            📤 Export Code
+        </button>
+    </div>
+    
+    <div id="backupStatus" style="margin-top: 20px;"></div>
+    <div id="versionsList" style="display: none; margin-top: 20px; text-align: left;"></div>
+</div>
+
+<script>
+// Backup funkcije
+function createBackup() {
+    const statusDiv = document.getElementById('backupStatus');
+    statusDiv.innerHTML = '<div style="color: #d69e2e; background: #fffaf0; padding: 15px; border-radius: 8px; border: 1px solid #fbd38d;">Creating backup... Please wait</div>';
+    
+    // Simuliramo backup - u praksi bi pozvali API
+    setTimeout(() => {
+        const timestamp = new Date().toLocaleString();
+        const backupId = 'v' + Date.now();
+        
+        // Sačuvajte u localStorage (privremeno)
+        const backups = JSON.parse(localStorage.getItem('studioBackups') || '[]');
+        backups.unshift({
+            id: backupId,
+            timestamp: timestamp,
+            title: `Backup ${timestamp}`,
+            url: `#${backupId}`
+        });
+        localStorage.setItem('studioBackups', JSON.stringify(backups));
+        
+        statusDiv.innerHTML = `<div style="color: #38a169; background: #f0fff4; padding: 15px; border-radius: 8px; border: 1px solid #9ae6b4;">
+            <strong>✅ Backup Successful!</strong><br>
+            <strong>ID:</strong> ${backupId}<br>
+            <strong>Time:</strong> ${timestamp}<br>
+            <button onclick="copyBackupLink('${backupId}')" style="background: #4299e1; color: white; border: none; padding: 8px 15px; border-radius: 5px; margin-top: 10px; cursor: pointer;">
+                📋 Copy Backup Link
+            </button>
+        </div>`;
+    }, 1500);
+}
+
+function showVersions() {
+    const versionsDiv = document.getElementById('versionsList');
+    const backups = JSON.parse(localStorage.getItem('studioBackups') || '[]');
+    
+    if (backups.length === 0) {
+        versionsDiv.innerHTML = '<div style="color: #e53e3e; background: #fed7d7; padding: 15px; border-radius: 8px;">No backups found</div>';
+    } else {
+        let html = '<h4>📚 Your Backups:</h4>';
+        backups.forEach(backup => {
+            html += `<div style="background: #2d3748; padding: 15px; margin: 10px 0; border-radius: 8px; border-left: 4px solid #4299e1;">
+                <strong>${backup.title}</strong><br>
+                <small>ID: ${backup.id}</small><br>
+                <button onclick="restoreBackup('${backup.id}')" style="background: #48bb78; color: white; border: none; padding: 5px 10px; border-radius: 5px; margin-top: 5px; cursor: pointer; font-size: 0.8rem;">
+                    🔄 Restore
+                </button>
+                <button onclick="copyBackupLink('${backup.id}')" style="background: #4299e1; color: white; border: none; padding: 5px 10px; border-radius: 5px; margin-top: 5px; cursor: pointer; font-size: 0.8rem;">
+                    📋 Copy Link
+                </button>
+            </div>`;
+        });
+        versionsDiv.innerHTML = html;
+    }
+    versionsDiv.style.display = 'block';
+}
+
+function copyBackupLink(backupId) {
+    const backupLink = `${window.location.origin}${window.location.pathname}#${backupId}`;
+    navigator.clipboard.writeText(backupLink).then(() => {
+        alert(`✅ Backup link copied to clipboard!\n\n${backupLink}\n\nSave this link to restore later.`);
+    });
+}
+
+function restoreBackup(backupId) {
+    if (confirm(`Restore backup ${backupId}? This will reload the page.`)) {
+        localStorage.setItem('lastRestoredBackup', backupId);
+        location.reload();
+    }
+}
+
+function exportCode() {
+    const htmlContent = document.documentElement.outerHTML;
+    const blob = new Blob([htmlContent], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `studio-app-backup-${Date.now()}.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+
+// Proverite da li treba da se restore-uje backup pri učitavanju
+window.addEventListener('load', () => {
+    const lastBackup = localStorage.getItem('lastRestoredBackup');
+    if (lastBackup) {
+        console.log(`🔄 Last restored backup: ${lastBackup}`);
+        localStorage.removeItem('lastRestoredBackup');
+    }
+});
+</script>
