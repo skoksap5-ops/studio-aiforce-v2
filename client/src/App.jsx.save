@@ -1,0 +1,42 @@
+import AnimatedLogo from './components/AnimatedLogo';
+
+
+
+
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+
+// Pages
+import Dashboard from './pages/Dashboard';
+import TemplateGallery from './pages/TemplateGallery';
+import AppBuilder from './pages/AppBuilder';
+
+function App() {
+  return (
+    <Router>
+      <div className="app">
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/templates" element={<TemplateGallery />} />
+          <Route path="/builder" element={<AppBuilder />} />
+        </Routes>
+      </div>
+    </Router>
+  );
+}
+
+export default App;
+nano src/pages/Home.jsx
+const Home = () => (
+  <div className="home">
+    <h1>StudioAiFORCE</h1>
+    <p>Tvoj modularni edukativni prostor</p>
+    <button onClick={() => window.location.href = "/dashboard"}>Započni modul</button>
+  </div>
+);
+
+export default Home;import Home from './pages/Home';
+<Route path="/home" element={<Home />} />
+<Route path="/" element={<Dashboard />} />
+<Route path="/" element={<Home />} />
+
